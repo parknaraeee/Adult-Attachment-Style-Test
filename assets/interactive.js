@@ -75,7 +75,11 @@
           t('scenario_quiz_answer', { quiz_id: qid, picked_best: isBest ? 'yes' : 'no' });
           if (answered === cards.length) {
             var sum = document.querySelector('.guess-summary');
-            if (sum) { sum.textContent = cards.length + '개 중 ' + best + '개를 회피형의 마음에 가깝게 읽었어요.'; sum.hidden = false; }
+            if (sum) {
+              var label = sum.getAttribute('data-label') || '{total}개 중 {n}개를 골랐어요.';
+              sum.textContent = label.replace('{total}', cards.length).replace('{n}', best);
+              sum.hidden = false;
+            }
             t('scenario_quiz_complete', { matched: best, total: cards.length });
           }
         });
