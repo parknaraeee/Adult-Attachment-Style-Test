@@ -124,6 +124,7 @@
         a.closest('.type-card') ? 'type_card' :
         a.closest('.site-footer') ? 'footer' :
         a.closest('.faq-item') ? 'faq' :
+        a.closest('.selfcheck') ? 'selfcheck' :
         a.closest('#s-result') ? 'result' :
         a.closest('.seo-content') ? 'seo_content' : 'body';
       var h2 = null, node = a;
