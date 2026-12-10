@@ -181,8 +181,50 @@ ul.references li{ font-size:12px; color:var(--dim); line-height:1.9; margin-bott
 
 .site-footer{ text-align:center; font-size:12px; color:var(--dim); margin-top:60px; }
 
+/* ── 참여형 위젯: 자가체크(.selfcheck) · 상황 퀴즈(.guess-card) ──
+   동작은 /assets/interactive.js. 문항·결과 문구는 모두 HTML에 있어 검색엔진도 읽을 수 있음 */
+.selfcheck{ background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:14px; }
+.selfcheck-intro{ margin:0 0 18px; color:var(--dim); font-size:14px; line-height:1.85; }
+.selfcheck-list{ margin:0; padding:0; list-style:none; counter-reset:sc; }
+.selfcheck-item{ counter-increment:sc; padding:16px 0; border-top:1px solid var(--border); }
+.selfcheck-q{ margin:0 0 10px; font-size:14px; color:var(--text); line-height:1.7; }
+.selfcheck-q::before{ content:counter(sc) ". "; color:var(--muted); }
+.selfcheck-opts{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:420px; }
+.selfcheck-opts label{ position:relative; cursor:pointer; }
+.selfcheck-opts input{ position:absolute; opacity:0; width:1px; height:1px; }
+.selfcheck-opts span{ display:block; text-align:center; white-space:nowrap; font-size:13px; padding:8px 4px; border-radius:999px; border:1px solid var(--border); color:var(--dim); background:var(--bg3); transition:all .15s; }
+.selfcheck-opts label:hover span{ border-color:var(--border-h); color:var(--text); }
+.selfcheck-opts input:checked + span{ border-color:var(--avoidant); background:var(--avoidant-s); color:var(--avoidant); }
+.selfcheck-opts input:focus-visible + span{ outline:2px solid var(--accent); outline-offset:2px; }
+.selfcheck-progress{ margin:12px 0 0; font-size:12px; color:var(--muted); text-align:right; }
+.selfcheck-result{ margin-top:18px; padding:20px; border-radius:12px; background:var(--bg3); border:1px solid var(--border); }
+.selfcheck-band{ display:none; }
+.selfcheck-band.on{ display:block; }
+.selfcheck-score{ margin:0 0 6px; font-size:12px; color:var(--muted); }
+.selfcheck-band-title{ margin:0 0 8px; font-size:16px; font-family:'Noto Serif KR',serif; color:var(--avoidant); }
+.selfcheck-band p{ margin:0 0 10px; color:var(--dim); font-size:14px; line-height:1.85; }
+.selfcheck-note{ margin:0 0 14px; font-size:12px; color:var(--muted); line-height:1.7; }
+.selfcheck-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+.selfcheck-actions .btn-pill{ padding:12px 24px; }
+
+.guess-card{ background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:20px 24px; margin-bottom:12px; }
+.guess-opts{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.guess-opt{ text-align:left; font:inherit; font-size:13px; line-height:1.6; padding:12px 16px; border-radius:10px; border:1px solid var(--border); background:var(--bg3); color:var(--dim); cursor:pointer; transition:all .15s; }
+.guess-opt:hover:not([disabled]){ border-color:var(--border-h); color:var(--text); }
+.guess-opt[disabled]{ cursor:default; }
+.guess-opt.is-best{ border-color:var(--avoidant); background:var(--avoidant-s); color:var(--avoidant); }
+.guess-opt.is-picked:not(.is-best){ border-color:var(--muted); color:var(--muted); text-decoration:line-through; }
+.guess-explain{ margin:14px 0 0; padding-top:12px; border-top:1px solid var(--border); font-size:13px; color:var(--dim); line-height:1.8; }
+.guess-summary{ margin:4px 0 0; font-size:13px; color:var(--dim); text-align:center; }
+
+.term-table{ width:100%; border-collapse:collapse; font-size:13px; }
+.term-table th, .term-table td{ text-align:left; vertical-align:top; padding:10px 8px; border-top:1px solid var(--border); line-height:1.7; }
+.term-table th{ color:var(--text); font-weight:500; white-space:nowrap; }
+.term-table td{ color:var(--dim); }
+
 @media (max-width:520px){
   h1{ font-size:24px; }
   .other-types-grid{ grid-template-columns:1fr; }
   .compare-grid{ grid-template-columns:1fr; }
+  .term-table th{ white-space:normal; }
 }
